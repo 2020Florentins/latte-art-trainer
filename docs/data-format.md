@@ -28,5 +28,6 @@
 | gx, gy, gz | m/s² | 重力を含む加速度（端末座標） |
 | ax, ay, az | m/s² | 重力を除いた加速度 |
 | rotA, rotB, rotG | 度/秒 | 角速度（alpha, beta, gamma） |
+| oriA, oriB, oriG | 度 | 端末の向き（alpha, beta, gamma） |
 | tilt | 度 | ローパス後の重力方向と基準姿勢のなす角 |
-| x, y, touch, h | | その時点の画面操作 |
+| x, y, touch, h | | その時点の注ぐ位置（動きモードでは推定値）と高さ |

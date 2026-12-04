@@ -68,15 +68,22 @@
     <ol>
       <li>「センサーを有効にする」を押して、動きと方向へのアクセスを許可します。</li>
       <li>iPhoneを注ぐ前のピッチャーの向きで持ち、「この向きを水平にする」を押します。</li>
+      <li>「位置: 動き」では、手首を左右に振ると注ぐ位置が左右に、前後に動かすと前後に動きます。前後は、一度前に傾けて注ぎ始めると有効になります。</li>
     </ol>
     <div class="btns"><button class="btn pri" id="bSensor">センサーを有効にする</button><button class="btn" id="bZero" disabled>この向きを水平にする</button><button class="btn" id="bSkip">センサーなしで使う</button></div>
   </div>
   <div class="cbody">
     <div class="hpad" id="hPad"><div class="hfill" id="hFillBar"></div><span class="hval" id="hVal">8.0cm</span><span class="hl">高さ</span></div>
     <div class="pad" id="pCup"><div class="ring" id="ring"><div class="fing" id="fing"></div></div>
-      <span class="lab">指が触れている間だけ注ぎます</span><span class="lab r" id="tiltLab"></span></div>
+      <span class="lab" id="cupLab">指が触れている間だけ注ぎます</span><span class="lab r" id="tiltLab"></span></div>
   </div>
-  <div class="cfoot"><button class="btn sm" id="bRec">センサー記録を開始</button><button class="btn sm" id="bRezero">水平を取り直す</button></div>
+  <div class="cset">
+    <div class="seg" role="radiogroup" aria-label="注ぐ位置の入力"><button class="btn sm" id="mMotion">位置: 動き</button><button class="btn sm" id="mTouch">位置: タッチ</button></div>
+    <label class="gain">感度 <input type="range" id="gain" min="0.3" max="3" step="0.1" value="1"></label>
+    <label class="chk"><input type="checkbox" id="flipX">左右反転</label><label class="chk"><input type="checkbox" id="flipY">前後反転</label>
+    <span class="dbg" id="dbg"></span>
+  </div>
+  <div class="cfoot"><button class="btn sm" id="bCenter">中央へ</button><button class="btn sm" id="bRec">記録開始</button><button class="btn sm" id="bRezero">水平リセット</button></div>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
