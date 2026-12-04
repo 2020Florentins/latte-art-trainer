@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>ラテアート練習台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 表示側（PC） -->
+<main id="disp" hidden>
+  <section>
+    <h1>ラテアート練習台</h1>
+    <p class="lead">液面を上から見た図です。前半は高い位置から注いで量を満たし、液面が上がってきたら注ぎ口を近づけて白を浮かせます。</p>
+    <div class="cupwrap" id="cup"><canvas id="cv"></canvas>
+      <div class="hud">液面 <b id="hFill">13</b>% ・ 浮き率 <b id="hFloat">0</b>% ・ ピッチャー残り <b id="hRemain">250</b>mL</div>
+      <div class="toast" id="toast"></div>
+    </div>
+  </section>
+  <section>
+    <div class="panel">
+      <h2>1. 描く絵とスチームを選ぶ</h2>
+      <div class="btns" id="arts"></div>
+      <div class="btns" id="steam" role="radiogroup" aria-label="スチーム"></div>
+      <p class="note" id="steamNote"></p>
+    </div>
+    <div class="panel">
+      <h2>2. ピッチャー</h2>
+      <div class="row"><span>入力元</span><b id="src">PC（マウス）</b><span></span></div>
+      <div class="row"><label for="sH">注ぐ高さ</label><input type="range" id="sH" min="0" max="12" step="0.1" value="8"><output id="oH"></output></div>
+      <div class="row"><label for="sQ">流量（手動）</label><input type="range" id="sQ" min="0" max="100" value="55"><output id="oQ"></output></div>
+      <div class="row"><span>傾き</span><b id="oTilt">センサー未接続</b><span></span></div>
+      <p class="note">iPhoneのセンサーがつながっている間は、流量は傾きとピッチャー残量から自動で決まり、手動の流量は使われません。PCだけで遊ぶ場合は、カップの上でマウスを押している間だけ注がれます（↑↓で高さ、←→で流量）。</p>
+      <div class="btns"><button class="btn pri" id="bNew">新しいカップ</button><button class="btn" id="bDone">仕上げて採点</button></div>
+    </div>
+    <div class="panel">
+      <h2><span class="dot" id="dot"></span><span id="conn">iPhoneをつなぐ</span></h2>
+      <div class="pair"><div id="qr"></div>
+        <div><div class="note">部屋コード</div><div class="code" id="code"></div>
+          <p class="note">iPhoneのカメラでQRを読み取ってください。PCとiPhoneは同じWi-Fiにつなぐと安定します。</p></div></div>
+    </div>
+    <div class="panel" id="res" hidden>
+      <h2>採点結果</h2>
+      <div class="pair"><div class="score" id="sc">0</div><p class="note" id="adv"></p></div>
+      <div class="metrics" id="mets"></div>
+      <div id="tele"><canvas id="tc"></canvas></div>
+      <div class="legend"><span><i style="background:#f3ebe1"></i>高さ 0〜12cm</span><span><i style="background:#2ec4b6"></i>流量 0〜24mL/s</span><span><i style="background:#ff7a59"></i>浮き率</span><span><i style="background:#8a6a55"></i>液面</span><span><i style="background:#c9a7ff"></i>傾き 0〜120°</span></div>
+    </div>
+    <div class="panel">
+      <h2>3. 記録と再生</h2>
+      <p class="note">注ぎを1回ずつCSVに保存できます。保存したCSVを読み込むと、同じ操作をシミュレーターでもう一度再生します。シェフの記録で config.js のパラメータを調整するときに使います。</p>
+      <div class="btns"><button class="btn" id="bSave">直前の注ぎをCSV保存</button>
+        <label class="btn" for="fReplay">CSVを再生</label><input type="file" id="fReplay" accept=".csv" hidden></div>
+      <label class="chk"><input type="checkbox" id="cRecalc"> 再生時、記録した傾きから流量を計算し直す（流量モデルの検証用）</label>
+    </div>
+  </section>
+</main>
+
+<!-- コントローラー側（iPhone） -->
+<section id="ctl" hidden>
+  <div class="ctop"><span><span class="dot" id="cdot"></span><span id="cst">接続しています</span></span><span>残り <b id="cRemain">250</b>mL</span></div>
+  <div class="gauge"><i id="cg"></i></div>
+  <div class="setup" id="setup">
+    <p>iPhoneをピッチャーに見立てて傾けると、傾きに応じた量が注がれます。</p>
+    <ol>
+      <li>「センサーを有効にする」を押して、動きと方向へのアクセスを許可します。</li>
+      <li>iPhoneを注ぐ前のピッチャーの向きで持ち、「この向きを水平にする」を押します。</li>
+    </ol>
+    <div class="btns"><button class="btn pri" id="bSensor">センサーを有効にする</button><button class="btn" id="bZero" disabled>この向きを水平にする</button><button class="btn" id="bSkip">センサーなしで使う</button></div>
+  </div>
+  <div class="cbody">
+    <div class="hpad" id="hPad"><div class="hfill" id="hFillBar"></div><span class="hval" id="hVal">8.0cm</span><span class="hl">高さ</span></div>
+    <div class="pad" id="pCup"><div class="ring" id="ring"><div class="fing" id="fing"></div></div>
+      <span class="lab">指が触れている間だけ注ぎます</span><span class="lab r" id="tiltLab"></span></div>
+  </div>
+  <div class="cfoot"><button class="btn sm" id="bRec">センサー記録を開始</button><button class="btn sm" id="bRezero">水平を取り直す</button></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

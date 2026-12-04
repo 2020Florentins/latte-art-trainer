@@ -1,0 +1,65 @@
+:root{color-scheme:dark;--bg:#1d130e;--panel:#2a1c15;--line:#4a3428;--ink:#f3ebe1;--sub:#c9b6a4;--acc:#2ec4b6;--warn:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* 表示側 */
+#disp{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,32px)}
+h1{font-size:28px;line-height:1.1;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 14px;font-size:14px}
+.cupwrap{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 55%,#3a2619,#1d130e 70%);border-radius:18px;touch-action:none;cursor:crosshair}
+.cupwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:10px;top:10px;z-index:1;background:#1d130ecc;padding:4px 12px;border-radius:99px;font-size:13px;color:var(--sub);pointer-events:none}
+.hud b{color:var(--ink);font-size:17px}
+.toast{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:#000a;padding:6px 14px;border-radius:99px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.panel h2{font-size:16px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.2em;align-items:center;gap:8px;margin:6px 0}
+.row output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.note{font-size:13px;color:var(--sub);margin:6px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#3a281e;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.btn.pri{background:var(--acc);color:#06201d;border-color:var(--acc);font-weight:700}
+.btn.sm{min-height:40px;font-size:13px}
+.btn:disabled{opacity:.4}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub);margin-top:10px}
+.pair{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+#qr{width:140px;height:140px;background:#fff;border-radius:8px;padding:6px}
+#qr svg{width:100%;height:100%}
+.code{font-size:28px;letter-spacing:.1em;font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#6b5546;margin-right:6px;vertical-align:middle}
+.dot.on{background:var(--acc)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.met{background:#20150f;border-radius:10px;padding:8px 10px}
+.met span{display:block;font-size:12px;color:var(--sub)}
+.met b{font-size:19px;font-variant-numeric:tabular-nums}
+.score{font-size:46px;font-weight:700;line-height:1}
+#tele{position:relative;height:150px;margin-top:10px}
+#tele canvas{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--sub);margin-top:6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+@media(max-width:820px){#disp{grid-template-columns:minmax(0,1fr)}}
+
+/* コントローラー側 */
+#ctl{position:fixed;inset:0;background:var(--bg);padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.ctop{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.gauge{height:10px;background:#3a281e;border-radius:99px;overflow:hidden}
+.gauge i{display:block;height:100%;width:13%;background:var(--acc)}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.setup p,.setup ol{margin:0 0 6px}
+.setup ol{padding-left:1.3em;color:var(--sub)}
+.cbody{flex:1;display:flex;gap:10px;min-height:0}
+.hpad{position:relative;width:76px;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;touch-action:none}
+.hfill{position:absolute;left:0;right:0;bottom:0;background:#2ec4b655;border-top:3px solid var(--acc)}
+.hval{position:absolute;left:0;right:0;top:8px;text-align:center;font-weight:700;font-size:15px}
+.hl{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:var(--sub)}
+.pad{position:relative;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:16px;display:grid;place-items:center;touch-action:none}
+.ring{width:min(100%,58vh);max-width:calc(100% - 20px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#6b3f22,#3b2213 70%);border:10px solid #efe7dc;position:relative}
+.fing{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid var(--acc);left:50%;top:50%;opacity:.4}
+.lab{position:absolute;left:10px;top:8px;font-size:12px;color:var(--sub);pointer-events:none}
+.lab.r{left:auto;right:10px;font-weight:700;color:var(--ink)}
+.cfoot{display:flex;gap:8px;justify-content:flex-end}
